@@ -25,11 +25,11 @@ function Home({
         <p className="section-kicker">Portfolio</p>
         <div className="mt-8">
           <div className="mt-4">
-            <div className="fx-typewriter">WEBDEVELOPER</div>
+            <div className="fx-typewriter">SEUM SOKNETH</div>
           </div>
           <div className="mt-4">
             <h1 className="fx-aurora font-extrabold leading-tight ">
-              I am Full-Stack Web Developer and Java Backend Engineering
+              I am Web Developer and Java Developer
             </h1>
           </div>
         </div>

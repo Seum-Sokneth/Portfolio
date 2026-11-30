@@ -290,6 +290,13 @@ export const projects = {
       description:
         "A backend service for managing student data with CRUD endpoints, validation, and PostgreSQL persistence.",
     },
+    {
+      name: "E-commerce REST API ",
+      type: "Java +  Spring Boot ",
+      sourceCode: "https://github.com/Seum-Sokneth/API_E-Commer",
+      description:
+        "Developed a secure E-commerce REST API using Java Spring Boot and PostgreSQL, implementing JWT authentication, role-based authorization, product management, shopping cart operations, order processing",
+    },
  
   ],
   km: [
