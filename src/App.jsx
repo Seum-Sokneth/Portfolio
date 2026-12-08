@@ -1,19 +1,26 @@
 import { useEffect, useState } from "react";
+import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
 import profileImage from "./assets/image.png";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Education from "./pages/Education";
 import Skill from "./pages/Skill";
 import Project from "./pages/Project";
+import ProjectDetail from "./pages/ProjectDetail";
 import Contact from "./pages/Contact";
 
-import { copy, projects, skills } from "./data/portfolioData";
+import { copy, education, projects, skills } from "./data/portfolioData";
 
 function App() {
-  const [showIntro, setShowIntro] = useState(true);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [showIntro, setShowIntro] = useState(
+    () => location.pathname === "/",
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [isKhmer, setIsKhmer] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
-  const [activeSkillGroup, setActiveSkillGroup] = useState("frontend");
+  const [activeSkillGroup, setActiveSkillGroup] = useState("all");
   const [theme, setTheme] = useState(() => {
     if (typeof window === "undefined") {
       return "dark";
@@ -28,12 +35,10 @@ function App() {
   });
 
   const t = isKhmer ? copy.km : copy.en;
+  const educationItems = isKhmer ? education.km : education.en;
   const skillItems = isKhmer ? skills.km : skills.en;
   const projectItems = isKhmer ? projects.km : projects.en;
   const isDark = theme === "dark";
-  const selectedSkillGroup =
-    skillItems.groups.find((group) => group.id === activeSkillGroup) ??
-    skillItems.groups[0];
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -41,17 +46,39 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    const introTimer = window.setTimeout(() => setShowIntro(false), 2800);
-
-    return () => window.clearTimeout(introTimer);
-  }, []);
-
-  useEffect(() => {
-    if (showIntro) {
+    if (!showIntro) {
       return undefined;
     }
 
-    const sections = ["home", "about", "projects", "skills", "contact"]
+    const introTimer = window.setTimeout(() => setShowIntro(false), 2800);
+
+    return () => window.clearTimeout(introTimer);
+  }, [showIntro]);
+
+  useEffect(() => {
+    if (showIntro || location.pathname !== "/") {
+      return;
+    }
+
+    if (!location.hash || location.hash === "#home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+
+    const targetId = location.hash.slice(1);
+    const targetElement = document.getElementById(targetId);
+
+    if (targetElement) {
+      targetElement.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [location.hash, location.pathname, showIntro]);
+
+  useEffect(() => {
+    if (showIntro || location.pathname !== "/") {
+      return undefined;
+    }
+
+    const sections = ["home", "skills", "projects", "education", "about", "contact"]
       .map((id) => document.getElementById(id))
       .filter(Boolean);
 
@@ -79,7 +106,30 @@ function App() {
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, [showIntro]);
+  }, [location.pathname, showIntro]);
+
+  const handleNavClick = (event, sectionId) => {
+    setActiveSection(sectionId);
+    setMenuOpen(false);
+
+    if (sectionId === "home") {
+      event.preventDefault();
+      if (location.pathname !== "/") {
+        navigate("/#home");
+      } else {
+        if (location.hash) {
+          navigate("/", { replace: true });
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    if (location.pathname !== "/") {
+      event.preventDefault();
+      navigate(`/#${sectionId}`);
+    }
+  };
 
   if (showIntro) {
     return (
@@ -111,41 +161,49 @@ function App() {
           <nav className="site-nav absolute left-1/2 hidden -translate-x-1/2 items-center text-sm md:flex">
             <a
               href="#home"
-              className={`site-nav-link ${activeSection === "home" ? "is-active" : ""}`}
-              aria-current={activeSection === "home" ? "location" : undefined}
-              onClick={() => setActiveSection("home")}
+              className={`site-nav-link ${location.pathname === "/" && activeSection === "home" ? "is-active" : ""}`}
+              aria-current={location.pathname === "/" && activeSection === "home" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "home")}
             >
               {t.nav.home}
             </a>
             <a
               href="#skills"
-              className={`site-nav-link ${activeSection === "skills" ? "is-active" : ""}`}
-              aria-current={activeSection === "skills" ? "location" : undefined}
-              onClick={() => setActiveSection("skills")}
+              className={`site-nav-link ${location.pathname === "/" && activeSection === "skills" ? "is-active" : ""}`}
+              aria-current={location.pathname === "/" && activeSection === "skills" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "skills")}
             >
               {t.nav.skills}
             </a>
             <a
               href="#projects"
-              className={`site-nav-link ${activeSection === "projects" ? "is-active" : ""}`}
-              aria-current={activeSection === "projects" ? "location" : undefined}
-              onClick={() => setActiveSection("projects")}
+              className={`site-nav-link ${location.pathname.startsWith("/projects") || activeSection === "projects" ? "is-active" : ""}`}
+              aria-current={location.pathname.startsWith("/projects") || activeSection === "projects" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "projects")}
             >
               {t.nav.projects}
             </a>
             <a
+              href="#education"
+              className={`site-nav-link ${location.pathname === "/" && activeSection === "education" ? "is-active" : ""}`}
+              aria-current={location.pathname === "/" && activeSection === "education" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "education")}
+            >
+              {t.nav.education}
+            </a>
+            <a
               href="#about"
-              className={`site-nav-link ${activeSection === "about" ? "is-active" : ""}`}
-              aria-current={activeSection === "about" ? "location" : undefined}
-              onClick={() => setActiveSection("about")}
+              className={`site-nav-link ${location.pathname === "/" && activeSection === "about" ? "is-active" : ""}`}
+              aria-current={location.pathname === "/" && activeSection === "about" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "about")}
             >
               {t.nav.about}
             </a>
             <a
               href="#contact"
-              className={`site-nav-link ${activeSection === "contact" ? "is-active" : ""}`}
-              aria-current={activeSection === "contact" ? "location" : undefined}
-              onClick={() => setActiveSection("contact")}
+              className={`site-nav-link ${location.pathname === "/" && activeSection === "contact" ? "is-active" : ""}`}
+              aria-current={location.pathname === "/" && activeSection === "contact" ? "location" : undefined}
+              onClick={(event) => handleNavClick(event, "contact")}
             >
               {t.nav.contact}
             </a>
@@ -213,52 +271,44 @@ function App() {
             <div className="flex flex-col gap-3 text-sm text-(--muted)">
               <a
                 href="#home"
-                className={activeSection === "home" ? "is-active" : ""}
-                onClick={() => {
-                  setActiveSection("home");
-                  setMenuOpen(false);
-                }}
+                className={location.pathname === "/" && activeSection === "home" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "home")}
               >
                 {t.nav.home}
               </a>
               <a
                 href="#skills"
-                className={activeSection === "skills" ? "is-active" : ""}
-                onClick={() => {
-                  setActiveSection("skills");
-                  setMenuOpen(false);
-                }}
+                className={location.pathname === "/" && activeSection === "skills" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "skills")}
               >
                 {t.nav.skills}
               </a>
               <a
                 href="#projects"
-                className={activeSection === "projects" ? "is-active" : ""}
-                onClick={() => {
-                  setActiveSection("projects");
-                  setMenuOpen(false);
-                }}
+                className={location.pathname.startsWith("/projects") || activeSection === "projects" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "projects")}
               >
                 {t.nav.projects}
+              </a>
+              <a
+                href="#education"
+                className={location.pathname === "/" && activeSection === "education" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "education")}
+              >
+                {t.nav.education}
               </a>
 
               <a
                 href="#about"
-                className={activeSection === "about" ? "is-active" : ""}
-                onClick={() => {
-                  setActiveSection("about");
-                  setMenuOpen(false);
-                }}
+                className={location.pathname === "/" && activeSection === "about" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "about")}
               >
                 {t.nav.about}
               </a>
               <a
                 href="#contact"
-                className={activeSection === "contact" ? "is-active" : ""}
-                onClick={() => {
-                  setActiveSection("contact");
-                  setMenuOpen(false);
-                }}
+                className={location.pathname === "/" && activeSection === "contact" ? "is-active" : ""}
+                onClick={(event) => handleNavClick(event, "contact")}
               >
                 {t.nav.contact}
               </a>
@@ -268,41 +318,72 @@ function App() {
       </header>
 
       <main>
-        <Home
-          isKhmer={isKhmer}
-          profileImage={profileImage}
-          role={t.role}
-          ctaPrimary={t.ctaPrimary}
-          ctaSecondary={t.ctaSecondary}
-          location={t.location}
-        />
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <>
+                <Home
+                  isKhmer={isKhmer}
+                  profileImage={profileImage}
+                  role={t.role}
+                  ctaPrimary={t.ctaPrimary}
+                  ctaSecondary={t.ctaSecondary}
+                  location={t.location}
+                />
 
-        <Skill
-          activeSkillGroup={activeSkillGroup}
-          selectedSkillGroup={selectedSkillGroup}
-          setActiveSkillGroup={setActiveSkillGroup}
-          skillItems={skillItems}
-          title={t.skillsTitle}
-          label={t.nav.skills}
-        />
+                <Skill
+                  activeSkillGroup={activeSkillGroup}
+                  isKhmer={isKhmer}
+                  setActiveSkillGroup={setActiveSkillGroup}
+                  skillItems={skillItems}
+                  title={t.skillsTitle}
+                />
 
-        <Project
-          label={t.projectsLabel}
-          projectItems={projectItems}
-          sourceLabel={t.sourceCodeLabel}
-          title={t.projectsTitle}
-        />
+                <Project
+                  label={t.projectsLabel}
+                  projectItems={projectItems}
+                  showDetailLabel={t.showDetailLabel}
+                  title={t.projectsTitle}
+                />
 
-        <About isKhmer={isKhmer} />
+                <Education
+                  educationItems={educationItems}
+                  isKhmer={isKhmer}
+                  label={t.educationLabel}
+                  title={t.educationTitle}
+                />
 
-        <Contact
-          contactText={t.contactText}
-          emailLabel={t.email}
-          focus={t.focus}
-          focusText={t.focusText}
-          label={t.nav.contact}
-          title={t.contactTitle}
-        />
+                <About isKhmer={isKhmer} />
+
+                <Contact
+                  contactText={t.contactText}
+                  emailLabel={t.email}
+                  focus={t.focus}
+                  focusText={t.focusText}
+                  label={t.nav.contact}
+                  title={t.contactTitle}
+                />
+              </>
+            }
+          />
+          <Route
+            path="/projects/:slug"
+            element={
+              <ProjectDetail
+                backLabel={t.backToProjectsLabel}
+                featuresLabel={t.projectFeaturesLabel}
+                isKhmer={isKhmer}
+                liveDemoLabel={t.liveDemoLabel}
+                overviewLabel={t.projectOverviewLabel}
+                projectItems={projectItems}
+                sourceLabel={t.sourceCodeLabel}
+                techLabel={t.projectTechLabel}
+              />
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
 
       <footer className="border-t border-(--line) px-6 py-8 text-center text-sm text-(--muted)">

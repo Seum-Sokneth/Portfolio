@@ -1,6 +1,7 @@
+import { Link } from "react-router-dom";
 import useReveal from "../hooks/useReveal";
 
-function Project({ label, projectItems, sourceLabel, title }) {
+function Project({ label, projectItems, showDetailLabel, title }) {
   const [sectionRef, isRevealed] = useReveal();
 
   return (
@@ -16,43 +17,45 @@ function Project({ label, projectItems, sourceLabel, title }) {
         </div>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {projectItems.map((project, index) => (
-          <article key={project.name} className="project-card">
-            <div className="mb-10 flex items-start justify-between">
-              <span className="text-xs uppercase tracking-[0.24em] text-(--accent)">
+          <article key={project.slug} className="project-card flex flex-col">
+            {project.image && (
+              <Link
+                to={`/projects/${project.slug}`}
+                className="project-image-wrap mb-3.5 block"
+                aria-label={`${showDetailLabel}: ${project.name}`}
+              >
+                <img
+                  src={project.image}
+                  alt={project.name}
+                  className="project-image"
+                />
+              </Link>
+            )}
+
+            <div className="mb-2 flex items-start justify-between gap-3">
+              <span className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-(--accent)">
                 {project.type}
               </span>
-              <span className="text-sm text-(--muted)">0{index + 1}</span>
+              <span className="text-xs text-(--muted)">0{index + 1}</span>
             </div>
-            <h3 className="mb-3 text-xl font-semibold">{project.name}</h3>
-            <p className="text-sm leading-7 text-(--muted)">
+
+            <h3 className="mb-1.5 text-base font-bold leading-snug">
+              {project.name}
+            </h3>
+            <p className="flex-1 text-[0.82rem] leading-[1.55] text-(--muted)">
               {project.description}
             </p>
-            {(project.link || project.sourceCode) && (
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
-                {project.link && (
-                  <a
-                    href={project.link}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center text-sm font-semibold text-(--accent) transition hover:text-(--text)"
-                  >
-                    View project <span aria-hidden="true">-&gt;</span>
-                  </a>
-                )}
-                {project.sourceCode && (
-                  <a
-                    href={project.sourceCode}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center text-sm font-semibold text-(--accent) transition hover:text-(--text)"
-                  >
-                    {sourceLabel} <span aria-hidden="true">-&gt;</span>
-                  </a>
-                )}
-              </div>
-            )}
+
+            <div className="mt-4 flex items-center pt-1">
+              <Link
+                to={`/projects/${project.slug}`}
+                className="project-detail-btn"
+              >
+                {showDetailLabel} <span aria-hidden="true">-&gt;</span>
+              </Link>
+            </div>
           </article>
         ))}
       </div>
