@@ -2,8 +2,8 @@ import p1 from "../assets/images/mypic.jpg";
 import p2 from "../assets/images/lanadelrey.jpg";
 import p3 from "../assets/images/mypic.jpg";
 import p4 from "../assets/images/lanadelrey.jpg";
-import projectAttendanceImg from "../assets/images/project-attendance.svg";
-import projectEcommerceImg from "../assets/images/project-ecommerce-api.svg";
+import projectAttendanceImg from "../assets/images/attendace.webp";
+import projectEcommerceImg from "../assets/images/Ecoomer.jpg";
 export const copy = {
   en: {
     brand: "Seum Sokneth",
@@ -181,7 +181,7 @@ export const skills = {
         id: "frontend",
         title: "Front-End",
         icon: "</>",
-        items: ["React", "JavaScript", "TypeScript", "Tailwind CSS", "Bootstrap"],
+        items: ["React", "JavaScript", "TypeScript", "Tailwind", "Bootstrap"],
         barsTitle: "Front-End",
         bars: [
           { name: "HTML5", level: 95 },
@@ -196,12 +196,11 @@ export const skills = {
         id: "backend",
         title: "Back-End",
         icon: "{ }",
-        items: ["Java", "Spring Boot", "REST API", "PHP", "Laravel"],
+        items: ["Java", "Spring Boot", "PHP", "Laravel"],
         barsTitle: "Back-End",
         bars: [
           { name: "Java", level: 90 },
           { name: "Spring Boot", level: 88 },
-          { name: "REST API", level: 86 },
           { name: "PHP", level: 78 },
           { name: "Laravel", level: 90 },
         ],
@@ -394,7 +393,10 @@ export const education = {
       highlights: [
         "Java & OOP",
         "Spring Boot & REST APIs",
+        "NetWork Engineering",
         "Database Systems",
+        "PHP + Laravel",
+        "Machin Learning",
         "React & Web UI",
       ],
     },
@@ -410,7 +412,6 @@ export const education = {
       highlights: [
         "React.js & Tailwind CSS",
         "Java Spring Boot",
-        "Laravel & PHP",
         "UI/UX Prototyping",
       ],
     },
@@ -426,7 +427,6 @@ export const education = {
       highlights: [
         "Mathematics & Logic",
         "Problem Solving",
-        "HTML / CSS Basics",
       ],
     },
   ],
@@ -444,6 +444,9 @@ export const education = {
         "Java & OOP",
         "Spring Boot & REST APIs",
         "ប្រព័ន្ធទិន្នន័យ",
+        "React & Web UI",
+         "PHP + Laravel",
+        "Machin Learning",
         "React & Web UI",
       ],
     },
@@ -475,7 +478,6 @@ export const education = {
       highlights: [
         "គណិតវិទ្យា និងតក្កវិទ្យា",
         "ការដោះស្រាយបញ្ហា",
-        "មូលដ្ឋាន HTML / CSS",
       ],
     },
   ],

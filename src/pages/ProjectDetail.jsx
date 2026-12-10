@@ -65,7 +65,7 @@ function ProjectDetail({
         <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
           <div>
             <p className="section-kicker">{project.type}</p>
-            <h1 className="text-3xl font-extrabold tracking-tight md:text-4xl">
+            <h1 className="text-2xl font-extrabold tracking-tight md:text-2xl">
               {project.name}
             </h1>
           </div>

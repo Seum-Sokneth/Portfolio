@@ -315,7 +315,40 @@ a {
   text-align: center;
 }
 
+.home-profile-orbit {
+  position: relative;
+  display: grid;
+  width: 9rem;
+  height: 9rem;
+  place-items: center;
+  isolation: isolate;
+}
+
+.home-profile-orbit::before,
+.home-profile-orbit::after {
+  position: absolute;
+  content: "";
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-profile-orbit::before {
+  inset: -0.55rem;
+  border: 2px solid transparent;
+  border-top-color: var(--accent);
+  border-right-color: #8b5cf6;
+  animation: profile-orbit-spin 5s linear infinite;
+}
+
+.home-profile-orbit::after {
+  inset: -0.85rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  animation: profile-orbit-pulse 3s ease-in-out infinite;
+}
+
 .home-profile-image {
+  position: relative;
+  z-index: 1;
   width: 9rem;
   height: 9rem;
   border: 3px solid rgba(188, 116, 240, 0.56);
@@ -324,6 +357,19 @@ a {
   box-shadow:
     0 0 0 0.35rem rgba(113, 42, 157, 0.16),
     0 1rem 3rem rgba(0, 0, 0, 0.35);
+}
+
+@keyframes profile-orbit-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes profile-orbit-pulse {
+  50% { transform: scale(1.06); opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-profile-orbit::before,
+  .home-profile-orbit::after { animation: none; }
 }
 
 .home-copy-entrance .fx-typewriter {
@@ -949,24 +995,110 @@ a {
 
 .about-showcase {
   display: grid;
-  gap: 2rem;
+  gap: clamp(3rem, 7vw, 7rem);
+  align-items: start;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 }
 
-.about-portrait-wrap {
-  display: flex;
-  justify-content: center;
-  min-height: 20rem;
-  padding: 1rem;
+.about-profile {
+  position: sticky;
+  top: 6rem;
+  align-self: start;
+}
+
+.about-photo-frame {
+  position: relative;
+  width: min(100%, 27rem);
+  margin: 0 auto 2rem;
+  padding: 1.25rem 1.25rem 1.5rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 2.75rem 1.5rem 2.75rem 1.5rem;
+  background: radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--accent) 15%, transparent), transparent 68%);
 }
 
 .about-portrait {
-  width: min(100%, 22rem);
-  aspect-ratio: 4 / 5;
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 4.5;
   object-fit: cover;
-  border: 2px solid color-mix(in srgb, var(--accent) 70%, #38bdf8 30%);
-  border-radius: 2rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--line));
+  border-radius: 2rem 1.2rem 2rem 1.2rem;
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
 }
+
+.about-photo-badge {
+  position: absolute;
+  right: 0.35rem;
+  top: 1.6rem;
+  display: grid;
+  gap: 0.1rem;
+  min-width: 5rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--line) 75%, white 25%);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(12px);
+  color: var(--text);
+}
+
+.about-photo-badge strong { font-size: 1rem; }
+.about-photo-badge span { color: var(--muted); font-size: 0.72rem; }
+.about-name { margin-bottom: 0.35rem; font-size: 1.35rem; font-weight: 800; }
+.about-role { margin-bottom: 0.8rem; color: var(--accent); font-size: 0.9rem; }
+.about-profile-copy { max-width: 28rem; color: var(--muted); font-size: 0.9rem; line-height: 1.75; }
+.about-story-heading {
+  margin-bottom: 2rem;
+  animation: about-heading-enter 700ms both;
+}
+
+@keyframes about-heading-enter {
+  from { opacity: 0; transform: translateY(1.25rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.about-story-heading .section-title { max-width: 38rem; }
+
+.about-story-content {
+  position: relative;
+  padding-left: 2.75rem;
+  --about-progress: 0%;
+}
+
+.about-scroll-rail {
+  position: absolute;
+  top: 0.35rem;
+  bottom: 0.5rem;
+  left: 0.35rem;
+  width: 1px;
+  background: var(--line);
+}
+
+.about-scroll-fill {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 2px;
+  height: var(--about-progress);
+  background: linear-gradient(var(--accent), #8b5cf6);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 65%, transparent);
+  transition: height 450ms ease-out;
+}
+
+.about-scroll-dot {
+  position: absolute;
+  top: var(--about-progress);
+  left: 50%;
+  width: 0.75rem;
+  height: 0.75rem;
+  transform: translate(-50%, -50%);
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 0 5px color-mix(in srgb, #8b5cf6 18%, transparent), 0 0 18px #8b5cf6;
+  transition: top 450ms ease-out;
+}
+
+.about-story-copy { display: grid; gap: 1.5rem; }
+.about-story-copy p { color: var(--text); font-size: clamp(1rem, 1vw, 1rem); line-height: 1.9; }
 
 .about-text-card,
 .education-card {
@@ -983,6 +1115,13 @@ a {
   transform: translateY(-6px);
   border-color: color-mix(in srgb, var(--accent) 70%, #38bdf8 30%);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.26);
+}
+
+@media (max-width: 767px) {
+  .about-showcase { grid-template-columns: minmax(0, 1fr); gap: 3rem; }
+  .about-profile { position: static; }
+  .about-photo-frame { width: min(100%, 22rem); }
+  .about-story-content { padding-left: 2rem; }
 }
 
 .education-timeline {
@@ -1144,7 +1283,7 @@ a {
 }
 
 .project-card {
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, #22d3ee 25%);
   background:
     linear-gradient(
       180deg,
@@ -1161,7 +1300,7 @@ a {
 
 .project-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(110, 231, 183, 0.45);
+  border-color: rgba(34, 211, 238, 0.55);
 }
 
 .project-image-wrap {
@@ -1189,7 +1328,7 @@ a {
   align-items: center;
   gap: 0.4rem;
   border-radius: 999px;
-  background: var(--accent);
+  background: var(--education-period-text);
   padding: 0.4rem 0.9rem;
   color: #04111f;
   font-size: 0.74rem;

@@ -15,21 +15,23 @@ function Home({
       ref={sectionRef}
       className={`home-hero reveal-section mx-auto min-h-[calc(100vh-81px)] max-w-6xl px-6 py-12 ${isRevealed ? "is-revealed" : ""}`}
     >
-      <img
-        className="home-profile-image"
-        src={profileImage}
-        alt="Seum Sokneth"
-      />
+      <div className="home-profile-orbit">
+        <img
+          className="home-profile-image"
+          src={profileImage}
+          alt="Seum Sokneth"
+        />
+      </div>
 
       <div className="home-copy-entrance max-w-3xl">
-        <p className="section-kicker">Portfolio</p>
+        <p className="section-kicker">HELLO ,I AM</p>
         <div className="mt-8">
           <div className="mt-4">
             <div className="fx-typewriter">SEUM SOKNETH</div>
           </div>
           <div className="mt-4">
             <h1 className="fx-aurora font-extrabold leading-tight ">
-              I am Web Developer and Java Developer
+               I AM WEB DEVELOPER
             </h1>
           </div>
         </div>

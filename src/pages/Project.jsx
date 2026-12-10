@@ -53,7 +53,7 @@ function Project({ label, projectItems, showDetailLabel, title }) {
                 to={`/projects/${project.slug}`}
                 className="project-detail-btn"
               >
-                {showDetailLabel} <span aria-hidden="true">-&gt;</span>
+                {showDetailLabel} <span aria-hidden="true"></span>
               </Link>
             </div>
           </article>
