@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Navigate, Route, Routes, useLocation, useNavigate } from "react-router-dom";
-import profileImage from "./assets/image.png";
+import profileImage from "./assets/images/pic.JPG";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Education from "./pages/Education";
@@ -9,14 +9,12 @@ import Project from "./pages/Project";
 import ProjectDetail from "./pages/ProjectDetail";
 import Contact from "./pages/Contact";
 
+import HeroBackground from "./components/HeroBackground";
 import { copy, education, projects, skills } from "./data/portfolioData";
 
 function App() {
   const location = useLocation();
   const navigate = useNavigate();
-  const [showIntro, setShowIntro] = useState(
-    () => location.pathname === "/",
-  );
   const [menuOpen, setMenuOpen] = useState(false);
   const [isKhmer, setIsKhmer] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
@@ -46,17 +44,7 @@ function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (!showIntro) {
-      return undefined;
-    }
-
-    const introTimer = window.setTimeout(() => setShowIntro(false), 2800);
-
-    return () => window.clearTimeout(introTimer);
-  }, [showIntro]);
-
-  useEffect(() => {
-    if (showIntro || location.pathname !== "/") {
+    if (location.pathname !== "/") {
       return;
     }
 
@@ -71,10 +59,10 @@ function App() {
     if (targetElement) {
       targetElement.scrollIntoView({ behavior: "smooth" });
     }
-  }, [location.hash, location.pathname, showIntro]);
+  }, [location.hash, location.pathname]);
 
   useEffect(() => {
-    if (showIntro || location.pathname !== "/") {
+    if (location.pathname !== "/") {
       return undefined;
     }
 
@@ -106,7 +94,7 @@ function App() {
     sections.forEach((section) => observer.observe(section));
 
     return () => observer.disconnect();
-  }, [location.pathname, showIntro]);
+  }, [location.pathname]);
 
   const handleNavClick = (event, sectionId) => {
     setActiveSection(sectionId);
@@ -131,34 +119,36 @@ function App() {
     }
   };
 
-  if (showIntro) {
-    return (
-      <div
-        className="intro-screen"
-        role="status"
-        aria-label="Loading portfolio"
-      >
-        <div className="intro-count" aria-live="polite">
-          <span style={{ "--count-delay": "0s" }}>1</span>
-          <span style={{ "--count-delay": "0.7s" }}>2</span>
-          <span style={{ "--count-delay": "1.4s" }}>3</span>
-        </div>
-        <p className="intro-label">SEUM SOKNETH / PORTFOLIO</p>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-(--surface) text-(--text)">
-      <div className="pointer-events-none fixed inset-0 -z-10">
-        <div className="absolute -left-32 -top-24 h-72 w-72 rounded-full bg-(--accent)/20 blur-3xl" />
-        <div className="absolute -right-24 top-40 h-80 w-80 rounded-full bg-(--accent-strong)/15 blur-3xl" />
-        <div className="absolute bottom-0 left-1/4 h-64 w-64 rounded-full bg-(--glow-soft) blur-3xl" />
-      </div>
+    <div className="relative min-h-screen bg-(--surface) text-(--text)">
+      <HeroBackground isDark={isDark} />
 
-      <header className="sticky top-0 z-50 border-b border-(--line) bg-(--surface-header) backdrop-blur-xl">
-        <div className="relative mx-auto flex max-w-6xl items-center justify-end px-6 py-4">
-          <nav className="site-nav absolute left-1/2 hidden -translate-x-1/2 items-center text-sm md:flex">
+      <header className="site-header sticky top-0 z-50 px-4 pt-3 md:px-6 md:pt-4">
+        <div className="site-header-pill mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-2.5 md:px-5">
+          <a
+            href="#home"
+            onClick={(event) => handleNavClick(event, "home")}
+            className="flex shrink-0 items-center gap-2.5 text-sm font-extrabold tracking-[0.06em] uppercase"
+          >
+            <span className="brand-mark" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.1"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-4 w-4"
+              >
+                <path d="m8 7-5 5 5 5" />
+                <path d="m16 7 5 5-5 5" />
+                <path d="m13.5 5-3 14" />
+              </svg>
+            </span>
+            <span className="text-(--text)">SEUM SOKNETH</span>
+          </a>
+
+          <nav className="site-nav hidden items-center text-sm md:flex">
             <a
               href="#home"
               className={`site-nav-link ${location.pathname === "/" && activeSection === "home" ? "is-active" : ""}`}
@@ -209,13 +199,13 @@ function App() {
             </a>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2">
             <button
               type="button"
               onClick={() =>
                 setTheme((current) => (current === "dark" ? "light" : "dark"))
               }
-              className="grid h-10 w-10 place-items-center rounded-full border border-(--line) transition hover:border-(--accent) hover:text-(--accent)"
+              className="header-icon-btn grid h-9 w-9 place-items-center rounded-full border border-(--line) transition hover:border-(--accent) hover:text-(--accent)"
               aria-label={`Switch to ${isDark ? "light" : "dark"} mode`}
               title={`Switch to ${isDark ? "light" : "dark"} mode`}
             >
@@ -228,7 +218,7 @@ function App() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="h-5 w-5"
+                  className="h-4 w-4"
                 >
                   <circle cx="12" cy="12" r="4" />
                   <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
@@ -242,23 +232,79 @@ function App() {
                   strokeWidth="1.8"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="h-5 w-5"
+                  className="h-4 w-4"
                 >
                   <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
                 </svg>
               )}
             </button>
+
             <button
               type="button"
               onClick={() => setIsKhmer((current) => !current)}
-              className="rounded-full border border-(--line) px-4 py-2 text-xs font-medium tracking-[0.2em] uppercase transition hover:border-(--accent) hover:text-(--accent)"
+              className="lang-flag-btn inline-flex h-9 items-center gap-1.5 rounded-full border border-(--line) px-2.5 text-xs font-semibold tracking-wider transition hover:border-(--accent)"
+              aria-label={isKhmer ? "Switch language to English" : "Switch language to Khmer"}
+              title={isKhmer ? "Switch to English" : "Switch to Khmer"}
             >
-              {isKhmer ? "EN" : "KH"}
+              {isKhmer ? (
+                <>
+                  <svg
+                    viewBox="0 0 24 16"
+                    className="h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px]"
+                    aria-hidden="true"
+                  >
+                    <rect width="24" height="16" fill="#ffffff" />
+                    <path
+                      d="M0 0h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24v1.23H0zm0 2.46h24V16H0z"
+                      fill="#b22234"
+                    />
+                    <rect width="10" height="8.6" fill="#3c3b6e" />
+                    <g fill="#ffffff">
+                      <circle cx="2" cy="1.8" r="0.5" />
+                      <circle cx="5" cy="1.8" r="0.5" />
+                      <circle cx="8" cy="1.8" r="0.5" />
+                      <circle cx="3.5" cy="3.6" r="0.5" />
+                      <circle cx="6.5" cy="3.6" r="0.5" />
+                      <circle cx="2" cy="5.4" r="0.5" />
+                      <circle cx="5" cy="5.4" r="0.5" />
+                      <circle cx="8" cy="5.4" r="0.5" />
+                      <circle cx="3.5" cy="7.2" r="0.5" />
+                      <circle cx="6.5" cy="7.2" r="0.5" />
+                    </g>
+                  </svg>
+                  <span>EN</span>
+                </>
+              ) : (
+                <>
+                  <svg
+                    viewBox="0 0 24 16"
+                    className="h-3.5 w-5 shrink-0 overflow-hidden rounded-[2px]"
+                    aria-hidden="true"
+                  >
+                    <rect width="24" height="16" fill="#032ea1" />
+                    <rect y="4" width="24" height="8" fill="#e00025" />
+                    <path
+                      d="M7.5 11.2V9.8h1.1V8.3l.6-.6.6.6v.5h.9V7.2l1.3-1.4 1.3 1.4v1.6h.9v-.5l.6-.6.6.6v1.5h1.1v1.4z"
+                      fill="#ffffff"
+                    />
+                  </svg>
+                  <span>KH</span>
+                </>
+              )}
             </button>
+
+            <a
+              href="#contact"
+              onClick={(event) => handleNavClick(event, "contact")}
+              className="connect-pill-btn hidden h-9 items-center rounded-full border border-(--line) px-4 text-xs font-semibold tracking-wide transition md:inline-flex"
+            >
+              {isKhmer ? "ទាក់ទង" : "Connect"}
+            </a>
+
             <button
               type="button"
               onClick={() => setMenuOpen((current) => !current)}
-              className="rounded-full border border-(--line) px-3 py-2 text-sm md:hidden"
+              className="rounded-full border border-(--line) px-3 py-1.5 text-xs font-semibold md:hidden"
               aria-label="Toggle navigation"
             >
               Menu
@@ -267,7 +313,7 @@ function App() {
         </div>
 
         {menuOpen && (
-          <div className="border-t border-(--line) px-6 py-4 md:hidden">
+          <div className="site-header-pill mx-auto mt-2 max-w-6xl px-6 py-4 md:hidden">
             <div className="flex flex-col gap-3 text-sm text-(--muted)">
               <a
                 href="#home"
@@ -317,13 +363,14 @@ function App() {
         )}
       </header>
 
-      <main>
+      <main className="relative z-10">
         <Routes>
           <Route
             path="/"
             element={
               <>
                 <Home
+                  isDark={isDark}
                   isKhmer={isKhmer}
                   profileImage={profileImage}
                   role={t.role}
@@ -386,7 +433,7 @@ function App() {
         </Routes>
       </main>
 
-      <footer className="border-t border-(--line) px-6 py-8 text-center text-sm text-(--muted)">
+      <footer className="relative z-10 border-t border-(--line) px-6 py-8 text-center text-sm text-(--muted)">
         {t.footer}
       </footer>
     </div>

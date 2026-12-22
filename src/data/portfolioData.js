@@ -1,9 +1,10 @@
 import p1 from "../assets/images/mypic.jpg";
-import p2 from "../assets/images/lanadelrey.jpg";
+import p2 from "../assets/images/mypic.jpg";
 import p3 from "../assets/images/mypic.jpg";
-import p4 from "../assets/images/lanadelrey.jpg";
+import p4 from "../assets/images/mypic.jpg";
 import projectAttendanceImg from "../assets/images/attendace.webp";
 import projectEcommerceImg from "../assets/images/Ecoomer.jpg";
+import projectJobPortalImg from "../assets/images/logoJobportal.jpeg";
 export const copy = {
   en: {
     brand: "Seum Sokneth",
@@ -181,7 +182,7 @@ export const skills = {
         id: "frontend",
         title: "Front-End",
         icon: "</>",
-        items: ["React", "JavaScript", "TypeScript", "Tailwind", "Bootstrap"],
+        items: ["React", "JavaScript", "TypeScript", "Tailwind CSS", "Bootstrap"],
         barsTitle: "Front-End",
         bars: [
           { name: "HTML5", level: 95 },
@@ -196,7 +197,7 @@ export const skills = {
         id: "backend",
         title: "Back-End",
         icon: "{ }",
-        items: ["Java", "Spring Boot", "PHP", "Laravel"],
+        items: ["Java", "Spring Boot", "Laravel", "PHP", "Laravel"],
         barsTitle: "Back-End",
         bars: [
           { name: "Java", level: 90 },
@@ -257,7 +258,6 @@ export const skills = {
         bars: [
           { name: "Java", level: 90 },
           { name: "Spring Boot", level: 88 },
-          { name: "REST API", level: 86 },
           { name: "PHP", level: 78 },
           { name: "Laravel", level: 90 },
         ],
@@ -333,6 +333,26 @@ export const projects = {
       ],
       techStack: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "REST API"],
     },
+    {
+      slug: "job-portal-website",
+      name: "Job Portal Website",
+      type: "Laravel + React.ts",
+      year: "2026",
+      role: "Full-Stack Developer",
+      image: projectJobPortalImg,
+      sourceCode: "https://github.com/Seum-Sokneth",
+      description:
+        "A job portal web application connecting job seekers and employers with job listings, search filters, and online applications.",
+      overview:
+        "Built to make finding jobs and managing hiring simpler for both candidates and employers. Candidates can browse, search, and apply for jobs, while employers can post openings and review submitted applications from a clean dashboard.",
+      features: [
+        "Job search and filtering by category, location, and job type",
+        "Authentication with separate roles for Job Seekers and Employers",
+        "Online job application submission with resume upload",
+        "Employer dashboard for posting jobs and tracking applicants",
+      ],
+      techStack: ["React.ts", "PHP", "Laravel", "MySQL", "REST API", "Tailwind CSS"],
+    },
   ],
   km: [
     {
@@ -376,6 +396,26 @@ export const projects = {
       ],
       techStack: ["Java", "Spring Boot", "Spring Security", "JWT", "PostgreSQL", "REST API"],
     },
+    {
+      slug: "job-portal-website",
+      name: "Job Portal Website",
+      type: "Laravel + React.ts",
+      year: "២០២៦",
+      role: "Full-Stack Developer",
+      image: projectJobPortalImg,
+      sourceCode: "https://github.com/Seum-Sokneth",
+      description:
+        "គេហទំព័រស្វែងរកការងារ (Job Portal) ដែលភ្ជាប់អ្នកស្វែងរកការងារ និងក្រុមហ៊ុន ជាមួយការស្វែងរកការងារ, តម្រង និងការដាក់ពាក្យអនឡាញ។",
+      overview:
+        "បង្កើតឡើងដើម្បីជួយសម្រួលដល់ការស្វែងរកការងារ និងការជ្រើសរើសបុគ្គលិក។ អ្នកស្វែងរកការងារអាចរុករក ស្វែងរក និងដាក់ពាក្យការងារ ខណៈក្រុមហ៊ុនអាចប្រកាសការងារ និងពិនិត្យមើលពាក្យស្នើសុំតាមរយៈ dashboard។",
+      features: [
+        "ស្វែងរក និងចម្រោះការងារតាមប្រភេទ ទីតាំង និងប្រភេទកិច្ចសន្យា",
+        "ប្រព័ន្ធចូលប្រើ និងបែងចែកតួនាទីរវាងអ្នកស្វែងរកការងារ និងនិយោជក",
+        "ការដាក់ពាក្យការងារតាមអនឡាញ ជាមួយការបញ្ចូល CV",
+        "ផ្ទាំងគ្រប់គ្រងសម្រាប់ក្រុមហ៊ុនក្នុងការប្រកាសការងារ និងតាមដានបេក្ខជន",
+      ],
+      techStack: ["React.ts", "PHP", "Laravel", "MySQL", "REST API", "Tailwind CSS"],
+    },
   ],
 };
 
@@ -384,7 +424,7 @@ export const education = {
     {
       school: "Royal University of Phnom Penh",
       degree: "Bachelor of Information Technology Engineering",
-      period: "2025 -> Present",
+      period: "2024 -> Present",
       location: "Phnom Penh, Cambodia",
       status: "Active",
       isActive: true,
@@ -392,18 +432,18 @@ export const education = {
         "Pursuing a degree in Information Technology Engineering with hands-on focus on software architecture, backend services, and modern web interfaces.",
       highlights: [
         "Java & OOP",
+        "Machin Leraning",
+        "Web Cloud Technology",
+        "NetWork Engeenirng",
         "Spring Boot & REST APIs",
-        "NetWork Engineering",
         "Database Systems",
-        "PHP + Laravel",
-        "Machin Learning",
         "React & Web UI",
       ],
     },
     {
       school: "Short Course — Web & Software Development",
       degree: "Full-Stack & UI/UX Training",
-      period: "2024 -> 2026",
+      period: "2025 -> 2026",
       location: "Phnom Penh / Online",
       status: "Done",
       isActive: false,
@@ -427,6 +467,7 @@ export const education = {
       highlights: [
         "Mathematics & Logic",
         "Problem Solving",
+
       ],
     },
   ],
@@ -445,15 +486,12 @@ export const education = {
         "Spring Boot & REST APIs",
         "ប្រព័ន្ធទិន្នន័យ",
         "React & Web UI",
-         "PHP + Laravel",
-        "Machin Learning",
-        "React & Web UI",
       ],
     },
     {
       school: "វគ្គសិក្សាខ្លី — ការអភិវឌ្ឍគេហទំព័រ និងកម្មវិធី",
       degree: "វគ្គបណ្តុះបណ្តាល Full-Stack និង UI/UX",
-      period: "២០២៤ -> ២០២៦",
+      period: "២០២៥ -> ២០២៦",
       location: "ភ្នំពេញ / អនឡាញ",
       status: "រួចរាល់",
       isActive: false,
@@ -462,7 +500,6 @@ export const education = {
       highlights: [
         "React.js & Tailwind CSS",
         "Java Spring Boot",
-        "Laravel & PHP",
         "UI/UX Prototyping",
       ],
     },
@@ -478,6 +515,7 @@ export const education = {
       highlights: [
         "គណិតវិទ្យា និងតក្កវិទ្យា",
         "ការដោះស្រាយបញ្ហា",
+
       ],
     },
   ],
