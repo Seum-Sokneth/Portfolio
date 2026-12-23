@@ -1,4 +1,5 @@
 import profileImageFallback from "../assets/images/pic.JPG";
+import resumePdf from "../assets/Seum-Sokneth-Resume.pdf";
 import useReveal from "../hooks/useReveal";
 
 function Home({ isKhmer, profileImage = profileImageFallback, ctaPrimary }) {
@@ -46,8 +47,8 @@ function Home({ isKhmer, profileImage = profileImageFallback, ctaPrimary }) {
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
             <a
-              href="/Sokneth-Seum-Resume.pdf"
-              download="Sokneth-Seum-Resume.pdf"
+              href={resumePdf}
+              download="Seum-Sokneth-Resume.pdf"
               className="home-btn-primary"
             >
               <svg
